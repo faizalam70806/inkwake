@@ -1,18 +1,18 @@
 # INKWAKE — The Last Colour
 An original Ryvex single-player flight game for WebGL 2 browsers.
 
-[Download the standalone game](https://github.com/faizalam70806/inkwake/raw/refs/heads/main/index.html) · [Watch the gameplay demo](media/INKWAKE.mp4) · [Testing report](TESTING.md)
+**[Play INKWAKE in your browser](https://faizalam70806.github.io/inkwake/)** · [Download the standalone game](https://github.com/faizalam70806/inkwake/raw/refs/heads/main/index.html) · [Watch the gameplay demo](media/INKWAKE.mp4) · [Testing report](TESTING.md)
 
 ![Ren and Haku above the Paper Valley](media/Title.png)
 
 Ride a celestial manta above Aokira, close loops of coloured ink and protect the restored islands from the Hollow Tide.
 
 ## First flight
-Open **index.html** in a browser with hardware acceleration enabled. Nothing needs to be installed to play. Click Skip intro or press a key to reach the living title screen. Sound starts on your first interaction.
+Open [the live game](https://faizalam70806.github.io/inkwake/) or download **index.html** and open it in a browser with hardware acceleration enabled. Nothing needs to be installed to play. Click Skip intro or press a key to reach the living title screen. Sound starts on your first interaction.
 
 Choose Begin Journey. Hold **W + Space** for a couple of seconds to climb above the roofs, then release Space. Keep holding W and add **D + I** for a full turn. Watch for the gold flash when the loop closes. Release I and D, fly to fresh ground, and try a circle in the other direction. Holding the left mouse button also paints. Keep the pointer near the centre for keyboard steering.
 
-The Paper Valley requires 2% restored territory. Large loops are more efficient. If you run out of ink, release the ink control to refill it. Your trail can cross at different heights. The map shows ownership from above. The Tide and leeches can eat painted cells, but a previously scored cell can never earn new area points on the same run.
+The Paper Valley requires 2% restored territory. Large loops are more efficient. When the ink bar turns orange, close the loop or release the ink control and let it refill before starting a new one. Your trail can cross at different heights. The map shows ownership from above. The Tide and leeches can eat painted cells, but a previously scored cell can never earn new area points on the same run.
 
 ## Controls
 
@@ -39,7 +39,7 @@ On touchscreens, drag the left pad to bank and climb. Hold Ink, Boost, Heal or F
 
 ## Routes and rewards
 
-- **Story Journey** runs through six regions with 2–7% targets. Complete each region to unlock the next and earn pearls. Story flight periodically saves position, condition and territory. After a chapter win, Continue starts the next region if one remains. Returning to the menu through Pause also checkpoints the run. Begin Journey replaces the current checkpoint after confirmation.
+- **Story Journey** runs through six regions with 2–7% targets. Complete each region to unlock the next and earn pearls. The Glass Winter also requires two successful loops and The Last Horizon requires three. Story flight periodically saves position, condition and territory. After a chapter win, Continue starts the next region if one remains. Returning to the menu through Pause also checkpoints the run. Begin Journey replaces the current checkpoint after confirmation.
 - **Colour Rush** gives you 120 seconds to score. Connect loops within 12 seconds to build a combo.
 - **The Great Escape** lasts 60 seconds. Evade the closing rock corridor and the pursuit.
 - **Spirit Trials** has 18 gates and a three-minute limit. Follow the orange marker and cross the plane of each ring inside its rim. A new best saves a ghost. The daily route follows the UTC date. Enter the region and seed from the results screen, for example 0-20261229, under Trials to challenge a friend.
@@ -67,6 +67,6 @@ The game is written in plain JavaScript. Use **node build.mjs** from this direct
 
 ## Static hosting
 
-Deploy only **index.html** at the site's root. For Cloudflare Pages, use a static upload folder containing this file. For GitHub Pages, place it in the configured publishing directory. No server functions, external assets or build commands are required on either host. The repository stores the game files. Hosting the playable site is a separate step.
+Deploy only **index.html** at the site's root. For Cloudflare Pages, use a static upload folder containing this file. For GitHub Pages, place it in the configured publishing directory. No server functions, external assets or build commands are required on either host. GitHub Pages serves this repository from the root of the main branch. Rebuild and commit index.html with source changes so the deployed game stays up to date.
 
 Three.js and font notices are included in vendor and embedded in the HTML.

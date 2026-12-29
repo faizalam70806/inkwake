@@ -127,7 +127,7 @@ function modeTick(dt, prev) {
     if (t >= finishTime) end(true);
     return;
   }
-  if (mode == 0 && pct() >= G.goal && G.loops >= 1) {
+  if (mode == 0 && pct() >= G.goal && G.loops >= G.loopGoal) {
     if (zone === 5) {
       finishTime = t + 6;
       G.inv = 8;

@@ -231,6 +231,7 @@ function frame(now) {
   last = now;
   realIntro = real;
   idle += dt;
+  $('paper').hidden = stage !== 'home' && stage !== 'intro';
   if (stage == 'paused' || stage == 'result') {
     drawHUD();
     soundscape();
@@ -292,7 +293,7 @@ function frame(now) {
   drawHUD();
   renderer.render(scene, cam);
   avg = mix(avg, min(.15, real), .05);
-  if (++frames % 90 === 0 && !rec && stage == 'play') {
+  if (++frames % 60 === 0 && !rec && stage == 'play') {
     let prev = scale;
     scale = clamp(scale + (avg > .028 ? -.1 : avg < .017 ? .05 : 0), .6, 1);
     if (prev !== scale) resolution();

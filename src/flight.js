@@ -18,7 +18,7 @@ function deform(o, fn) {
     p = g.attributes.position;
   for (let j = 0; j <= v; j++) for (let i = 0; i <= u; i++) p.setXYZ(j * (u + 1) + i, ...fn(i / u, j / v));
   p.needsUpdate = true;
-  g.computeVertexNormals();
+  if (!o.material.isMeshBasicMaterial) g.computeVertexNormals();
   o.frustumCulled = false;
 }
 

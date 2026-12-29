@@ -28,7 +28,7 @@ uniform float time,tint,night,storm,dusk,intro,camRatio,region,flash,bleach;
 float n(vec2 p){return texture2D(grain,p*.00390625).r;}
 float f(vec2 p){return .52*n(p)+.26*n(p*2.6)+.14*n(p*6.5)+.08*n(p*14.);}
 float restore(vec2 p){vec2 uv=p/440.+.5;if(any(greaterThan(abs(uv-.5),vec2(.5))))return 0.;
-vec4 a=texture2D(area,uv);return smoothstep(.02,.97,a.a+(f(p*.48)-.5)*.44);}
+vec4 a=texture2D(area,uv);if(a.a==0.)return 0.;return smoothstep(.02,.97,a.a+(f(p*.48)-.5)*.44);}
 vec3 air(){return mix(mix(paper,vec3(1.,.65,.43),dusk*.53),vec3(.105,.135,.235),night)*(1.-storm*.33)+flash;}
 `;
 let sky = mesh(scene, new T.SphereGeometry(970, 32, 20), new T.ShaderMaterial({
@@ -56,7 +56,8 @@ col=mix(col,air(),.66*(1.-smoothstep(0.,.09,abs(r.y))));
 gl_FragColor=vec4(mix(col,paper,intro),1.);}`
 }));
 sky.frustumCulled = false;
-sky.renderOrder = -100;
+// Draw the opaque foreground first so depth testing skips covered sky and sea pixels.
+sky.renderOrder = 100;
 const water = mesh(scene, new T.PlaneGeometry(1800, 1800, 1, 1), new T.ShaderMaterial({
   uniforms: U,
   vertexShader: `
@@ -93,11 +94,12 @@ col+=vec3(.48,.89,1.)*(1.-smoothstep(2.,6.,riderAt.y))*exp(-abs(fract(length(off
 col+=vec3(1.,.46,.26)*max(0.,1.-length(vec2(r.x-.305,r.y+.12)+vec2(w-.5,0.)*.36)*6.)*smoothstep(.44,.7,w);
 col=mix(col,air(),smoothstep(24.,300.,l)*.98);
 float d=length(p-vec2(0.,120.));float wave=d-max(0.,time-.81)*9.;
-float rip=smoothstep(.65,1.,sin(wave*2.1))*smoothstep(0.,-4.,wave)*smoothstep(-19.,-5.,wave);
+float rip=smoothstep(.65,1.,sin(wave*2.1))*(1.-smoothstep(-4.,0.,wave))*smoothstep(-19.,-5.,wave);
 col=mix(col,mix(paper,vec3(.025,.034,.05),max(rip,1.-smoothstep(-15.,-5.,wave+w*3.))),intro);
 gl_FragColor=vec4(col,1.);}`
 }));
 water.rotation.x = -PI / 2;
+water.renderOrder = 90;
 const landVS = shared + `
 attribute vec3 dye;
 attribute vec4 fx;
@@ -251,13 +253,33 @@ function instance(k, c, x, y, z, w, h, d, rot = 0) {
 
 function plants() {
   for (let [k, list] of Object.entries(instances)) {
-    let inst = new T.InstancedMesh(k == 7 ? log.clone() : leaf.clone(), landMat(+k), list.length);
-    list.forEach(([m, c], i) => {
-      inst.setMatrixAt(i, m);
-      inst.setColorAt(i, c);
-    });
-    world.add(inst);
-    inst.frustumCulled = false;
+    // Three r128 culls an InstancedMesh by geometry bounds. Bound each
+    // patch in world space, including the sway of the outer branches.
+    const patches = new Map();
+    const material = landMat(+k);
+    for (const entry of list) {
+      const m = entry[0].elements;
+      const key = floor(m[12] / 95) * 100 + floor(m[14] / 95);
+      if (!patches.has(key)) patches.set(key, []);
+      patches.get(key).push(entry);
+    }
+    for (const entries of patches.values()) {
+      const geometry = k == 7 ? log.clone() : leaf.clone();
+      const inst = new T.InstancedMesh(geometry, material, entries.length);
+      const box = new T.Box3();
+      const position = V();
+      let radius = 0;
+      entries.forEach(([m, c], i) => {
+        inst.setMatrixAt(i, m);
+        inst.setColorAt(i, c);
+        box.expandByPoint(position.setFromMatrixPosition(m));
+        radius = max(radius, m.getMaxScaleOnAxis());
+      });
+      geometry.boundingSphere = box.getBoundingSphere(new T.Sphere());
+      geometry.boundingSphere.radius += radius * 1.4 + 2;
+      inst.frustumCulled = true;
+      world.add(inst);
+    }
   }
 }
 
@@ -447,6 +469,8 @@ function landscape() {
     bridge(-2, 24, 68, 59);
     bridge(-6, 41, -71, 66);
   }
+  // Decorative detail must not shift gate layouts or collisions across devices.
+  random = rnd(32791 + zone);
   moreLand();
   finish();
   plants();

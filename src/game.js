@@ -90,6 +90,7 @@ function start(m = 0, z = 0, restore = false, code = seed) {
     phase: 0,
     next: 0,
     goal: [2, 3, 4, 5, 6, 7][z],
+    loopGoal: [1, 1, 1, 1, 2, 3][z],
     won: false,
     revive: 0
   };

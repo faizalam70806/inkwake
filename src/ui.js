@@ -282,6 +282,7 @@ function scorecard() {
   c.width = 1200;
   c.height = 630;
   let g = c.getContext('2d');
+  renderer.render(scene, cam);
   g.drawImage(view, 0, 0, 1200, 630);
   let grad = g.createLinearGradient(0, 0, 1030, 0);
   grad.addColorStop(0, '#faf4e6');
@@ -342,7 +343,10 @@ function recordVideo() {
 function photo() {
   stage = 'photo';
   angle = 0;
-  panel('Photo', () => act('↶ Orbit', () => angle -= .39) + act('Orbit ↷', () => angle += .39) + act('Camera', () => cameraMode = (cameraMode + 1) % 4) + act('Save PNG', () => download(view.toDataURL(), 'photo.png')) + act('Done', pausePanel));
+  panel('Photo', () => act('↶ Orbit', () => angle -= .39) + act('Orbit ↷', () => angle += .39) + act('Camera', () => cameraMode = (cameraMode + 1) % 4) + act('Save PNG', () => {
+    renderer.render(scene, cam);
+    download(view.toDataURL(), 'photo.png');
+  }) + act('Done', pausePanel));
 }
 
 function playback() {
@@ -411,7 +415,9 @@ function drawHUD() {
   let g = G,
     m = w / 2,
     remain = [0, 120, 60, 180, 180][mode] - g.time;
-  let obj = ['Restore ' + G.goal + '% with loops', 'Restore as much as possible', 'Survive the pursuit', 'Gate ' + min(18, g.gate + 1) + ' / 18', 'Hold the most ground', 'Defeat the Hollow Tide', 'Free flight'][mode];
+  const storyGoal = g.loopGoal === 1 ? 'Restore ' + g.goal + '% with loops' :
+    'Restore ' + g.goal + '%  ·  Loops ' + g.loops + '/' + g.loopGoal;
+  let obj = [storyGoal, 'Restore as much as possible', 'Survive the pursuit', 'Gate ' + min(18, g.gate + 1) + ' / 18', 'Hold the most ground', 'Defeat the Hollow Tide', 'Free flight'][mode];
   wash(18, 19, small ? 255 : 311, 94);
   label(zones[zone], 33, 49, 24, '#fffcf1', 'Book');
   label(obj, 33, 74, 15, '#bcfaff');
@@ -433,7 +439,7 @@ function drawHUD() {
   label(species[save.mount] + '   /   ' + floor(g.speed) + ' m/s', bx + 14, by + 24, 18);
   ['Health', 'Ink', 'Boost', 'Colour'].forEach((n, i) => {
     label(n, bx + 14, by + 45 + i * 19, 13);
-    bar(bx + 62, by + 39 + i * 19, small ? 109 : 154, [g.hp / 100, g.ink / g.maxInk, g.boost / 100, g.energy / 100][i], ['#ff825e', '#51f5ff', '#ffd88a', '#b499ff'][i]);
+    bar(bx + 62, by + 39 + i * 19, small ? 109 : 154, [g.hp / 100, g.ink / g.maxInk, g.boost / 100, g.energy / 100][i], ['#ff825e', g.ink < 20 ? '#ff966b' : '#51f5ff', '#ffd88a', '#b499ff'][i]);
   });
   let r = small ? 61 : 78,
     X = w - r - 26,
@@ -509,7 +515,9 @@ function drawHUD() {
     }
   }
   let hint = closeTo ? 'Cross the ribbon to seal the loop' : !mode && !g.loops ? keys.draw ? 'Keep turning until the lines meet' : mobile ? 'Hold Ink and steer in a circle' : 'Hold left click + A or D to draw a loop' : mode == 5 ? 'F   Lock    /    1   Ink lance' : rec ? '●  Recording' : '';
-  if ((hint && g.time < 30 || closeTo) && (!mobile || H > 540)) {
+  const lowInk = g.dry || (keys.draw && g.ink < 17) || (!keys.draw && g.ink < 35);
+  if (lowInk && !closeTo) hint = keys.draw ? 'Low ink • release to refill' : 'Refilling ink';
+  if ((hint && (g.time < 30 || lowInk || rec) || closeTo) && (!mobile || H > 540)) {
     let y = h - (mobile ? 234 : 98);
     c.font = '15px Ink';
     let l = c.measureText(hint).width + 28;

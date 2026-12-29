@@ -38,8 +38,8 @@ const scene = new T.Scene(),
   cam = new T.PerspectiveCamera(48, 1, .12, 1250);
 const gl = view.getContext('webgl2', {
   alpha: false,
-  antialias: true,
-  preserveDrawingBuffer: true
+  antialias: false,
+  preserveDrawingBuffer: false
 });
 if (!gl) {
   $('intro').innerHTML = '<h2>WebGL 2 is required. Enable hardware acceleration and reload.</h2>';
@@ -48,8 +48,8 @@ if (!gl) {
 const renderer = new T.WebGLRenderer({
   canvas: view,
   context: gl,
-  antialias: true,
-  preserveDrawingBuffer: true
+  antialias: false,
+  preserveDrawingBuffer: false
 });
 const add = (p, o, x = 0, y = 0, z = 0) => {
     p.add(o);

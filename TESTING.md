@@ -1,6 +1,34 @@
 # INKWAKE — build and verification report
 
-This is a playable local build covering all seven mode types. The first region has an input-driven victory test. The remaining regions, endurance runs and balance have not been through full playthroughs. The source distribution does not require a hosting service.
+[Play the public build on GitHub Pages](https://faizalam70806.github.io/inkwake/). The self-contained HTML also works offline. A scripted pilot completed all six campaign regions in sequence, then finished all five competitive modes. Free Flight was checked separately, including its manual finish option.
+
+## Campaign and endurance
+
+The endurance run uses a fresh browser profile, a fixed random seed, Haku and normal flight controls. It buys upgrades with earned pearls. It advances physics at 60 steps per simulated second and runs effects at 10 updates per simulated second. It does not render every frame, edit objectives or move the rider directly. Times below are simulation times. The pilot has precise steering and knows the map. Human difficulty and enjoyment still need playtesting.
+
+| Chapter | Time | Successful loops | Final coverage |
+|---|---:|---:|---:|
+| The Paper Valley | 17.82 s | 2 | 2.87% |
+| The Lantern Sea | 30.70 s | 2 | 3.34% |
+| The Bamboo Cathedral | 48.28 s | 3 | 5.69% |
+| The Inverted City | 24.83 s | 3 | 5.74% |
+| The Glass Winter | 29.67 s | 2 | 15.69% |
+| The Last Horizon | 87.13 s | 3 | 19.99% |
+
+The pilot completed 120 seconds of Colour Rush, 180 seconds of Territory War and 60 seconds of The Great Escape. It won Territory War, defeated the Leviathan in 19.22 seconds, and crossed all 18 gates on route 0-9 in 76.18 seconds. Earlier pilots lost after running short of ink or flying predictable routes. Aurora could previously finish either of the final chapters after one loop. Those chapters now require two and three loops respectively, alongside the coverage objective.
+
+## Graphics benchmarks
+
+Short hardware-accelerated tests in headless Brave on Linux, using WebGL 2 through ANGLE/OpenGL. Each sample follows 1.4 seconds of warm-up and lasts 3.5 seconds. The viewport is 1280 × 720. Dynamic resolution is held fixed. Low renders internally at 921 × 518. Rates are measured from browser animation callbacks.
+
+| Scene | Quality | AMD Radeon Renoir, FPS | GeForce GTX 1650, FPS |
+|---|---|---:|---:|
+| Paper Valley story | High | 59.7 | 59.7 |
+| Paper Valley story | Low | 59.1 | 59.7 |
+| Bamboo Cathedral free flight | High | 58.9 | 60.0 |
+| Last Horizon boss | High | 57.4 | 60.0 |
+
+These are individual runs. Performance varied with system load. An earlier AMD comparison measured 24.2 FPS on the original Paper Valley build and 33.0 FPS after optimization, with average visible triangles falling from about 313,000 to 203,000. Neither sample guarantees sustained 60 FPS. Changes include spatial culling for vegetation, depth testing before sky shading, leaner canvas compositing, and on-demand redraw for exports. Multisample antialiasing is off, so silhouettes can have more visible stair steps.
 
 ## What ran
 
@@ -14,7 +42,7 @@ Headless Brave on Linux, driven by Playwright with SwiftShader WebGL 2, opened t
 | Save and load | A paused story save contained 111 painted cells. Loading restored 111. A separate test matched the saved position. Continue after the first chapter win loaded the Lantern Sea with a fresh checkpoint. Cooldown and revival state survived a checkpoint reload. |
 | Collision and damage | A controlled mountain approach reduced health to 93 and pushed the rider outside the collider. A wing hit set local damage to 0.34. Healing and shielding preserved full health on the next hit. A burst killed a nearby raven. Lethal damage opened defeat. Restart began at 100 health with no loops. |
 | Combat phases | Controlled boss health values of 90, 60 and 30 activated phases one, two and three. This tests transitions, not full encounter balance. |
-| Modes | Entered all seven, advanced simulation, paused and resumed. Exercised results by advancing clocks, placing the rider at the last gate, setting boss health or completing the objective. Full 120 and 180 second sessions were not timed. |
+| Modes | Entered all seven, advanced simulation, paused and resumed. Exercised results by advancing clocks, placing the rider at the last gate, setting boss health or completing the objective. The separate endurance suite above also runs the timers to completion without advancing clocks manually. |
 | Routes | The same seed generated identical gate positions on restart. A saved sample ghost loaded on the same route. A flyby one metre in front of the first gate counted zero. An actual crossing counted one. Controlled sweeps through the remaining 17 rings finished the race. |
 | Graphics | Inspected chase and cinematic angles, menu, all six regions and six creature models. All four camera modes returned finite positions. The boss starting camera clears the whale and the HUD can be hidden and shown again. Graphics selection switched to Low. The final region capture pass reported WebGL error code zero in regions two through six. |
 | Touch | Chromium touch emulation at 390 × 844 selected Begin Journey, tapped the pad, activated Haku's shield and paused. Inspected the updated portrait layout. No physical phone test. |
@@ -26,13 +54,13 @@ Headless Brave on Linux, driven by Playwright with SwiftShader WebGL 2, opened t
 - Restoration uses a two-metre horizontal grid. It colours visible geometry at the same ground coordinates regardless of height. Narrow slivers may be missed. Loop closure allows a small near miss. The wave, vegetation, petals and staggered structural assembly are procedural. There is no independent simulation of every roof tile, branch, rope or fracture.
 - Collision uses spatially indexed approximations. The wings and the boss's individual membranes are not solid volumes. Near architecture, fast turns and narrow gaps can still cause camera or mesh clipping. Boss phases, enemy tactics, rival capture paths and combat are simplified. There is no fully navigable leviathan interior. Regional destruction mainly removes colour and reverses reconstruction.
 - Creature rigs combine deforming surfaces and jointed parts. Some mounts share animation systems. Damage and repair visuals are most developed on Haku. Species audio uses different synthesized calls. Full per-limb enemy simulation, granular wing tearing and bespoke repair choreography are partial.
-- Shadows and reflections use an approximate height field and shader lighting. Clouds, glow and sky scattering are stylized. There is no full volumetric renderer or post-process bloom pass. Quality changes resolution, particle budgets, shadow sampling and generation detail. Some geometry changes take effect on the next region build. Software rendering was slow. No hardware FPS target, long-session memory stability, physical mobile performance or cross-browser parity is certified.
+- Shadows and reflections use an approximate height field and shader lighting. Clouds, glow and sky scattering are stylized. There is no full volumetric renderer or post-process bloom pass. Quality changes resolution, particle budgets, shadow sampling and generation detail. Some geometry changes take effect on the next region build. Software rendering was slow. Long-session memory stability, physical mobile performance and cross-browser parity remain unverified.
 - Replay samples rider and encounter positions. It does not rewind terrain ownership, projectiles or every particle. Profile saves do not retain enemy locations or an open trail. Rival riders use procedural paths. The touch interface exposes a subset of desktop combat controls. Video and audio recording support depends on the browser.
 - The daily route is generated locally using the UTC date. No accounts, network leaderboard or multiplayer service are involved.
 
 ## Reproduce
 
-Run **node build.mjs**. For optional regression tests, supply a Playwright installation and run **node qa/run.cjs**. Set PLAYWRIGHT_PATH to the module directory and BROWSER_PATH to a Chromium executable if they are outside Playwright's defaults. Tests use a fresh browser context. The packaged suite covers offline opening, geometry, chapter victory and continuation, checkpoint isolation, stamina recovery, dry ink, combat thresholds, single-use recovery, defeat, timed results, gate crossings, replay return and seed determinism. The separate manual and development checks above are outside this suite.
+Run **node build.mjs**. For optional regression tests, supply a Playwright installation and run **node qa/run.cjs**. Set PLAYWRIGHT_PATH to the module directory and BROWSER_PATH to a Chromium executable if they are outside Playwright's defaults. Tests use a fresh browser context. The packaged suite covers offline opening, geometry, chapter victory and continuation, checkpoint isolation, stamina recovery, dry ink, combat thresholds, single-use recovery, defeat, timed results, gate crossings, replay return and seed determinism. Use **node qa/run.cjs --endurance** for the full simulation. Use **node qa/run.cjs --performance** with a hardware-accelerated Chromium browser on Linux/X11 for the benchmark. Check the printed GPU name to confirm hardware selection. Other manual checks are separate.
 
 ## Gameplay video
 

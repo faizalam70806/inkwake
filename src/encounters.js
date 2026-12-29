@@ -294,7 +294,8 @@ function enemy(type, pos) {
 
 function damage(e, n) {
   if (e == boss) {
-    e.hp -= n;
+    // Keep the three health thresholds, but reward hits on the exposed core.
+    e.hp = max(0, e.hp - (mode === 5 ? n * .55 : n));
     spray(e.o.position, 0xffb341, 14, 21);
     return;
   }
@@ -400,7 +401,7 @@ function encounters(dt) {
       if (!e && boss && p.distanceTo(boss.o.position) < 18) {
         let exposed = G.phase == 3 && p.distanceTo(boss.core.getWorldPosition(V())) < 11;
         if (exposed || G.phase < 3 || p.distanceTo(boss.o.position) < 9) {
-          damage(boss, a.power * (exposed ? 3 : 1));
+          damage(boss, a.power * (exposed ? 2 : 1));
           a.life = 0;
         }
       }
