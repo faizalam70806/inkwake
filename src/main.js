@@ -155,14 +155,8 @@ window.onkeydown = e => {
   if (k == 'KeyH') { hidden = !hidden; touchUI(); }
   if (k == 'KeyC') cameraMode = (cameraMode + 1) % 4;
   if (k == 'KeyV') cameraMode = cameraMode === 3 ? 0 : 3;
-  if (k == 'KeyR') {
-    G.pitch = G.roll = G.turnRate = stickX = stickY = 0;
-    G.vel.copy(dir(G.yaw)).multiplyScalar(21);
-  }
-  if (k == 'KeyF') {
-    G.target = G.target ? null : mode === 5 ? boss : nearest(G.pos, 122) || boss;
-    notify(G.target ? (G.target === boss ? 'Hollow Tide' : names[G.target.type]) + '  •  Locked' : 'Free aim');
-  }
+  if (k == 'KeyR') levelFlight();
+  if (k == 'KeyF') toggleTarget();
   if (k == 'KeyQ') cast(6);
   if (/^Digit[1-6]$/.test(k)) cast(+k[5] - 1);
 };
@@ -170,7 +164,17 @@ window.onkeyup = e => {
   keys[e.code] = false;
   if (e.code == 'KeyI') keys.draw = !!keys.pointerInk;
 };
+function levelFlight() {
+  G.pitch = G.roll = G.turnRate = stickX = stickY = 0;
+  G.vel.copy(dir(G.yaw)).multiplyScalar(21);
+}
+function toggleTarget() {
+  G.target = G.target ? null : mode === 5 ? boss : nearest(G.pos, 122) || boss;
+  notify(G.target ? (G.target === boss ? 'Hollow Tide' : names[G.target.type]) + '  •  Locked' : 'Free aim');
+}
+view.onclick = () => { if (stage == 'replay') stopReplay(); };
 view.onpointerdown = e => {
+  if (e.pointerType == 'touch') return;
   if (stage == 'play') {
     if (e.button == 2) cast(1);
     else if (e.button === 0) {
@@ -179,7 +183,8 @@ view.onpointerdown = e => {
     }
   }
 };
-view.onlostpointercapture = () => {
+view.onlostpointercapture = e => {
+  if (e.pointerType == 'touch') return;
   keys.pointerInk = false;
   keys.draw = !!keys.KeyI;
 };

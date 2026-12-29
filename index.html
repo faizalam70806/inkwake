@@ -57,9 +57,6 @@ input[type=checkbox]{height:20px;width:20px}
 #over.photo{background:transparent;backdrop-filter:none;align-items:end;padding:2%}
 .photo .panel{width:auto;padding:6px 20px;background:#f8f5e8cf}
 .photo button{margin:9px}
-#touch button{pointer-events:auto;position:absolute;bottom:6%;right:5%;width:53px;height:53px;touch-action:none;background:#122024b5;color:white}
-#pad{pointer-events:auto;position:absolute;bottom:8%;left:6%;width:115px;height:115px;border-radius:50%;background:#ffffff36;border:1px solid #fff9}
-#pad i{display:block;position:absolute;inset:33%;border-radius:50%;background:#ffffffa3}
 @media(max-aspect-ratio:1/1){
 #hero{width:70%;top:48%;left:6%}
 #home{background:linear-gradient(90deg,#f9f6ebdb,#f9f6eb78 48%,transparent 98%)}
@@ -70,6 +67,63 @@ nav button{font-size:min(5.3vw,3.1vh);height:6.4vh;width:88%}
 #notice{font-size:16px;padding:0 16px;bottom:27%}
 }
 @media(max-height:530px){.brand{font-size:11px}.brand svg{width:24px}.foot{font-size:12px}.folio b{font-size:16px}nav button{font-size:3.5vh;height:7vh}.corner button{width:32px;height:32px}}
+
+/* Keep controls inside the usable screen, including landscape cutouts. */
+:root{--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px)}
+#touch,#home,#intro{inset:var(--top) var(--right) var(--bottom) var(--left);width:auto;height:auto}
+#touch{--btn:clamp(44px,14vw,56px);--pad:clamp(96px,30vw,120px);--edge:clamp(10px,3vw,24px);--base:clamp(14px,6vh,60px);-webkit-touch-callout:none}
+#touch button,#pad{pointer-events:auto;touch-action:none;background:#102329cb;color:white;border:1px solid #fefae870;box-shadow:0 2px 6px #091c2130}
+#touch button{height:var(--btn);width:var(--btn);font-size:clamp(12px,3.7vw,15px)}
+#touch button:disabled{opacity:.53}
+#touch #ink{background:#075567e6;border-color:#bafaff}
+#touch button.held,#touch #ink.held,#touch button:active{background:#ffefd4;color:#102329}
+#actions{position:absolute;display:grid;grid-template-columns:repeat(2,auto);gap:6px;right:var(--edge);bottom:var(--base)}
+#touch #pause,#touch #lock{position:absolute;right:6px;width:44px;height:44px;top:6px;font-size:20px}
+#touch #lock{top:54px;font-size:13px}
+#touch #more{position:absolute;right:calc(var(--edge) + 2 * var(--btn) + 12px);bottom:var(--base);font-size:12px;width:44px;height:44px}
+#pad{position:absolute;bottom:var(--base);left:var(--edge);width:var(--pad);height:var(--pad);border-radius:50%;background:#11283066;border-color:#fff9}
+#pad i{display:block;position:absolute;inset:33%;border-radius:50%;background:#ffffffc9;pointer-events:none}
+#pad.held i{background:#bafaff}
+#tip:not(:empty),#touch:not(:empty) ~ #notice:not(:empty){position:fixed;left:calc(var(--left) + 10px);right:calc(var(--right) + 10px);width:fit-content;max-width:calc(100% - 20px - var(--left) - var(--right));margin:auto;bottom:auto;top:calc(var(--top) + 141px);text-align:center;color:#fff8e8;background:#0c1d25d9;padding:5px 12px;font:14px/1.25 Ink;border-radius:4px}
+@media(max-height:530px) and (orientation:landscape){
+  #touch{--btn:clamp(44px,13vh,54px);--pad:clamp(96px,30vh,120px);--edge:12px;--base:12px}
+  #touch button{font-size:12px}
+  #tip:not(:empty),#touch:not(:empty) ~ #notice:not(:empty){top:auto;bottom:calc(var(--bottom) + 14px);left:calc(var(--left) + var(--pad,120px) + 18px);right:calc(var(--right) + 185px);max-width:calc(100vw - 324px - var(--left) - var(--right));font-size:13px}
+}
+#over{padding:var(--top) var(--right) var(--bottom) var(--left)}
+.panel{max-width:100%;overscroll-behavior:contain}
+@media(pointer:coarse){
+  .panel{max-height:min(94dvh,calc(100dvh - var(--top) - var(--bottom) - 16px));padding:18px;font-size:15px}
+  .row,.back,nav button,#skip,.foot button{min-height:44px}
+  .row strong{font-size:19px}
+  .corner button{width:44px;height:44px}
+  .foot{bottom:1%}
+  .brand,.corner{top:2%}
+  .brand{height:44px}
+  .pair span{text-align:right}
+  .panel input[type=text],.panel select{font-size:16px}
+  .panel input[type=range]{height:32px}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:530px){
+  #hero{width:min(56vw,94vh);left:4%;top:51%}
+  #logo{width:78%;margin-left:-3%}
+  .sub{width:68%;font-size:2.3vh;margin-bottom:2vh}
+  nav{grid-template-columns:1fr 1fr;gap:0}
+  nav button{font-size:clamp(14px,4vh,19px);height:max(44px,11vh);width:100%;gap:5%}
+  #home{background:linear-gradient(90deg,#faf6ebed,#faf6eb9c 46%,transparent 74%)}
+}
+
+@media(max-height:305px) and (orientation:landscape){
+  #actions{grid-template-columns:repeat(3,auto)}
+  #touch #more{right:162px}
+  #tip:not(:empty),#touch:not(:empty) ~ #notice:not(:empty){right:calc(var(--right) + 212px);max-width:calc(100vw - 338px - var(--left) - var(--right))}
+}
+@media(pointer:coarse) and (max-height:305px) and (orientation:landscape){
+  .brand,.folio{display:none}
+  #hero{top:42%;width:54vw}
+  #logo{width:min(56%,60vh)}
+  .sub{display:none}
+}
 </style>
 <body><canvas id="view"></canvas><canvas id="paper"></canvas>
 <div id="home" hidden>
@@ -330,7 +384,13 @@ function notify(t) {
   noteTimer = setTimeout(() => $('notice').textContent = '', 2700);
 }
 
+let touchBounds;
+const touchMode = () => mobile || opt.simple;
 function resize() {
+  if (W && (W > H) !== (innerWidth > innerHeight)) {
+    if (stage == 'play' && touchMode()) touchUI();
+  }
+  touchBounds = $('touch').getBoundingClientRect();
   W = innerWidth;
   H = innerHeight;
   cam.aspect = W / H;
@@ -342,6 +402,7 @@ function resize() {
   hud.height = H * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   resolution();
+  if (stage == 'paused' || stage == 'result') renderer.render(scene, cam);
   let c = $('paper');
   c.width = W;
   c.height = H;
@@ -1547,7 +1608,7 @@ function hurt(n, k = floor(Math.random() * 5)) {
   G.shock = .5;
   G.hp -= n * (1 + G.damage[3] * .3) / (1 + save.up[5] * .15);
   G.damage[k] = min(1, G.damage[k] + .34);
-  notify(['Left wing', 'Right wing', 'Tail', 'Armour', 'Colour core'][k] + ' damaged  •  absorb with E');
+  notify(['Left wing', 'Right wing', 'Tail', 'Armour', 'Colour core'][k] + (touchMode() ? ' damaged  •  hold Heal over colour' : ' damaged  •  absorb with E'));
   fx('hit');
   clearTrail(true);
   spray(G.pos, 0x272131, 40);
@@ -2730,6 +2791,7 @@ const act = (t, fn, cl = '', disabled = false) => '<button class="' + cl + '" da
   go = (a, fn) => act(a, fn, 'action');
 
 function panel(title, content, back, subtitle = 'INKWAKE   /   AOKIRA') {
+  $('notice').textContent = '';
   actions = [];
   screen = title;
   backAction = back;
@@ -2784,6 +2846,11 @@ function choose(m, z) {
   if (m != 6) day = weather = 0;
   start(m, z);
 }
+function objective(m) {
+  if (touchMode() && m == 0) return 'Hold Ink and steer in a circle. Cross your own trail to restore the land.';
+  if (touchMode() && m == 5) return 'Break all three phases. Tap Lock and hold Fire to launch ink lances.';
+  return objectives[m];
+}
 const objectives = ['Hold left click or I and turn a full circle. Cross your own trail to restore the land.', 'Paint new ground in two minutes. Chain loops within 12 seconds.', 'Outrun the Tide for one minute. Dodge the falling pillars.', 'Pass all 18 gates in order within three minutes. Follow the orange marker.', 'Own more land than any of five rivals after three minutes.', 'Break the three phases. Lock with F and hold 1 to fire ink lances.', 'Fly at your own pace. End the session through Pause.'];
 
 function trials() {
@@ -2800,7 +2867,7 @@ function trials() {
 }
 
 function regions(m) {
-  panel(modes[m], () => '<p>' + objectives[m] + '</p>' + zones.map((z, j) => row(z, j > save.open ? 'Locked' : save.area[j].toFixed(1) + '% restored', () => {
+  panel(modes[m], () => '<p>' + objective(m) + '</p>' + zones.map((z, j) => row(z, j > save.open ? 'Locked' : save.area[j].toFixed(1) + '% restored', () => {
     if (m == 3) seed = 9;
     m == 6 ? skyMenu(j) : choose(m, j);
   }, j > save.open)).join(''), m == 6 ? closePanel : trials, 'Select a region');
@@ -2865,6 +2932,11 @@ function settings() {
 }
 
 function guide() {
+  if (touchMode()) return panel('Flight controls', () =>
+    '<p>Drag the left pad sideways to turn or up and down to change altitude. Hold Ink with your other thumb and fly a circle across your trail.</p>' +
+    [['Boost', 'Hold for speed'], ['Heal', 'Hold over restored land'], ['Lock', 'Select or release a target'], ['Fire', 'Hold to fire ink lances'], ['Burst', 'Repel enemies'], ['Skill', 'Use your mount’s power'], ['More', 'Speed, brake and extra spells'], ['Pause', 'Camera, level flight and settings']]
+      .map(([a, b]) => '<div class="pair">' + a + '<span>' + b + '</span></div>').join('') +
+    '<p>Thread, Shield, Dash and Aurora unlock during the journey. Tap Back to return to your main actions.</p>', stage == 'paused' ? pausePanel : closePanel);
   panel('Flight controls', () => '<p>Hold the ink button and bank until you cross your luminous trail. Each new patch earns points. Fly over colour and hold E to repair.</p>' + [['W / S', 'Accelerate / brake'], ['A / D', 'Bank and turn'], ['Mouse', 'Move to steer • centre to level'], ['Space / Ctrl', 'Ascend / dive'], ['Shift', 'Boost'], ['Left click / I', 'Draw a loop'], ['Right click / 2', 'Defensive burst'], ['1 / F', 'Fire lance / lock target'], ['3 / 4', 'Thread / shield'], ['5 / 6', 'Dash / Aurora'], ['Q / E', 'Special / absorb'], ['C / V / R', 'Camera / cinematic / level'], ['P / Esc / H / M', 'Pause / HUD / sound']].map(([a, b]) => '<div class="pair">' + a + '<span>' + b + '</span></div>').join('') + '<p>Abilities 3–6 unlock through the journey. Touch the left pad to steer and use the right buttons to paint and fight.</p>', stage == 'paused' ? pausePanel : closePanel);
 }
 
@@ -2880,7 +2952,10 @@ function pause() {
 
 function pausePanel() {
   stage = 'paused';
-  panel('Flight paused', () => '<p>' + objectives[mode] + '</p>' + row('Resume', 'Esc', resume) + row('Photo mode', 'Slow motion', photo) + row('Replay', min(12.5, record.length / 10).toFixed(1) + ' s', playback, record.length < 2) + (view.captureStream && window.MediaRecorder ? row(rec ? 'Finish recording' : 'Record flight', 'WebM', () => {
+  panel('Flight paused', () => '<p>' + objective(mode) + '</p>' + row('Resume', touchMode() ? '' : 'Esc', resume) +
+    (touchMode() ? row('Change camera', 'Next view', () => { cameraMode = (cameraMode + 1) % 4; resume(); }) +
+      row('Level flight', '', () => { levelFlight(); resume(); }) : '') +
+    row('Photo mode', 'Slow motion', photo) + row('Replay', min(12.5, record.length / 10).toFixed(1) + ' s', playback, record.length < 2) + (view.captureStream && window.MediaRecorder?.isTypeSupported('video/webm') ? row(rec ? 'Finish recording' : 'Record flight', 'WebM', () => {
     recordVideo();
     resume();
   }) : '') + row('Controls', '', guide) + row('Settings', '', settings) + row('Restart', '', () => start(mode, zone)) + (mode == 6 ? row('Finish flight', 'Results', () => {
@@ -3030,11 +3105,12 @@ function drawHUD() {
   if (stage == 'replay') {
     c.fillStyle = 'white';
     c.font = '18px Ink';
-    c.fillText('REPLAY   /   ' + (replay.t * .1).toFixed(1) + ' s', 28, 44);
+    c.fillText('REPLAY   /   ' + (replay.t * .1).toFixed(1) + (touchMode() ? ' s   ·   Tap to exit' : ' s'), touchBounds.left + 16, touchBounds.top + 36);
     return;
   }
   let small = W < 780 || H < 490,
-    s = small ? .73 : clamp(W / 1300, .85, 1.32),
+    touch = touchMode(),
+    s = touch ? 1 : small ? .73 : clamp(W / 1300, .85, 1.32),
     w = W / s,
     h = H / s;
   c.save();
@@ -3066,32 +3142,56 @@ function drawHUD() {
   const storyGoal = g.loopGoal === 1 ? 'Restore ' + g.goal + '% with loops' :
     'Restore ' + g.goal + '%  ·  Loops ' + g.loops + '/' + g.loopGoal;
   let obj = [storyGoal, 'Restore as much as possible', 'Survive the pursuit', 'Gate ' + min(18, g.gate + 1) + ' / 18', 'Hold the most ground', 'Defeat the Hollow Tide', 'Free flight'][mode];
-  wash(18, 19, small ? 255 : 311, 94);
-  label(zones[zone], 33, 49, 24, '#fffcf1', 'Book');
-  label(obj, 33, 74, 15, '#bcfaff');
-  label(pct().toFixed(2) + '%    ·    ' + g.score.toLocaleString() + ' pts    ×' + g.combo, 33, 98);
-  if (mode == 4) label('Rank ' + (1 + g.area.slice(2).filter(v => v > g.area[1]).length) + '/6', small ? 210 : 254, 98, 13);
-  if (remain > 0) {
-    wash(m - 41, small ? 124 : 22, 85, 37);
-    label(pad2(remain / 60) + ':' + pad2(remain % 60), m, small ? 148 : 46, 19, 'white', 'Ink', 'center');
+  let r = small ? 61 : 78, X = w - r - 26, Y = r + 24;
+  if (touch) {
+    const {left, top, right, width} = touchBounds;
+    const x = left + 10, y = top + 6, size = min(204, width - 145);
+    r = min(48, (width - size - 69) / 2);
+    X = right - 55 - r;
+    Y = top + 51;
+    wash(x - 6, y, size, 126);
+    label(zones[zone], x + 3, y + 19, 17, '#fffcf1', 'Book');
+    label(mode == 1 ? 'Restore as much as you can' : obj, x + 3, y + 36, 12, '#bcfaff');
+    label(pct().toFixed(1) + '%  ·  ' + g.score.toLocaleString() + ' pts  ×' + g.combo, x + 3, y + 52, 12);
+    label(species[save.mount] + '   /   ' + floor(g.speed) + ' m/s', x + 3, y + 69, 12, '#ffe1ae');
+    if (mode == 4) label('Rank ' + (1 + g.area.slice(2).filter(v => v > g.area[1]).length) + '/6', x + size - 18, y + 69, 11, 'white', 'Ink', 'right');
+    ['Health', 'Ink', 'Boost', 'Colour'].forEach((n, i) => {
+      label(n, x + 3, y + 82 + i * 12, 11);
+      bar(x + 47, y + 76 + i * 12, size - 66, [g.hp / 100, g.ink / g.maxInk, g.boost / 100, g.energy / 100][i], ['#ff825e', g.ink < 20 ? '#ff966b' : '#51f5ff', '#ffd88a', '#b499ff'][i]);
+    });
+    if (mode == 5 && boss) {
+      wash(right - 134, y + 97, 130, 29);
+      label('HOLLOW TIDE   /   ' + ['I', 'II', 'III'][g.phase - 1], right - 69, y + 110, 11, '#ffe1c7', 'Ink', 'center');
+      bar(right - 124, y + 115, 108, boss.hp / 90, '#ff7346');
+    } else if (remain > 0) {
+      wash(right - 93, y + 97, 86, 29);
+      label(pad2(remain / 60) + ':' + pad2(remain % 60), right - 50, y + 117, 17, 'white', 'Ink', 'center');
+    }
+  } else {
+    wash(18, 19, small ? 255 : 311, 94);
+    label(zones[zone], 33, 49, 24, '#fffcf1', 'Book');
+    label(obj, 33, 74, 15, '#bcfaff');
+    label(pct().toFixed(2) + '%    ·    ' + g.score.toLocaleString() + ' pts    ×' + g.combo, 33, 98);
+    if (mode == 4) label('Rank ' + (1 + g.area.slice(2).filter(v => v > g.area[1]).length) + '/6', small ? 210 : 254, 98, 13);
+    if (remain > 0) {
+      wash(m - 41, small ? 124 : 22, 85, 37);
+      label(pad2(remain / 60) + ':' + pad2(remain % 60), m, small ? 148 : 46, 19, 'white', 'Ink', 'center');
+    }
+    if (mode == 5 && boss) {
+      let y = small ? 148 : 35;
+      wash(m - 115, y - 19, 230, 48);
+      label('HOLLOW TIDE   /   ' + ['I', 'II', 'III'][g.phase - 1], m, y, 15, '#ffe1c7', 'Ink', 'center');
+      bar(m - 96, y + 11, 192, boss.hp / 90, '#ff7346');
+    }
+    const bx = small ? 18 : 24,
+      by = h - 138;
+    wash(bx, by, small ? 191 : 240, 115);
+    label(species[save.mount] + '   /   ' + floor(g.speed) + ' m/s', bx + 14, by + 24, 18);
+    ['Health', 'Ink', 'Boost', 'Colour'].forEach((n, i) => {
+      label(n, bx + 14, by + 45 + i * 19, 13);
+      bar(bx + 62, by + 39 + i * 19, small ? 109 : 154, [g.hp / 100, g.ink / g.maxInk, g.boost / 100, g.energy / 100][i], ['#ff825e', g.ink < 20 ? '#ff966b' : '#51f5ff', '#ffd88a', '#b499ff'][i]);
+    });
   }
-  if (mode == 5 && boss) {
-    let y = small ? 148 : 35;
-    wash(m - 115, y - 19, 230, 48);
-    label('HOLLOW TIDE   /   ' + ['I', 'II', 'III'][g.phase - 1], m, y, 15, '#ffe1c7', 'Ink', 'center');
-    bar(m - 96, y + 11, 192, boss.hp / 90, '#ff7346');
-  }
-  const bx = small ? 18 : 24,
-    by = mobile ? 124 : h - 138;
-  wash(bx, by, small ? 191 : 240, 115);
-  label(species[save.mount] + '   /   ' + floor(g.speed) + ' m/s', bx + 14, by + 24, 18);
-  ['Health', 'Ink', 'Boost', 'Colour'].forEach((n, i) => {
-    label(n, bx + 14, by + 45 + i * 19, 13);
-    bar(bx + 62, by + 39 + i * 19, small ? 109 : 154, [g.hp / 100, g.ink / g.maxInk, g.boost / 100, g.energy / 100][i], ['#ff825e', g.ink < 20 ? '#ff966b' : '#51f5ff', '#ffd88a', '#b499ff'][i]);
-  });
-  let r = small ? 61 : 78,
-    X = w - r - 26,
-    Y = r + 24;
   c.save();
   c.translate(X, Y);
   c.beginPath();
@@ -3140,7 +3240,8 @@ function drawHUD() {
     c.save();
     c.translate(m, h / 2);
     c.rotate(a);
-    label('▲', 0, -h * .26, 16, mode == 3 ? '#ff922c' : '#ce2514', 'Ink', 'center');
+    const radius = touch && w < h ? min(w * .36, h * .18) : h * .26;
+    label('▲', 0, -radius, 16, mode == 3 ? '#ff922c' : '#ce2514', 'Ink', 'center');
     c.restore();
     if (g.target || mode == 3) {
       let p = target.o.position.clone().project(cam);
@@ -3153,7 +3254,7 @@ function drawHUD() {
       }
     }
   }
-  if (!mobile) {
+  if (!touch) {
     let a = small ? 38 : 49;
     for (let j = 0; j < 7; j++) {
       let x = m + (j - 3.5) * a;
@@ -3162,11 +3263,14 @@ function drawHUD() {
       label(['Lance', 'Burst', 'Thread', 'Shield', 'Dash', 'Aurora', 'Skill'][j], x + a * .46, h - 36, 11, 'white', 'Ink', 'center');
     }
   }
-  let hint = closeTo ? 'Cross the ribbon to seal the loop' : !mode && !g.loops ? keys.draw ? 'Keep turning until the lines meet' : mobile ? 'Hold Ink and steer in a circle' : 'Hold left click + A or D to draw a loop' : mode == 5 ? 'F   Lock    /    1   Ink lance' : rec ? '●  Recording' : '';
+  let hint = closeTo ? 'Cross the ribbon to seal the loop' : !mode && !g.loops ? keys.draw ? 'Keep turning until the lines meet' : touch ? 'Hold Ink and steer in a circle' : 'Hold left click + A or D to draw a loop' : mode == 5 ? touch ? 'Tap Lock and hold Fire' : 'F   Lock    /    1   Ink lance' : rec ? '●  Recording' : '';
   const lowInk = g.dry || (keys.draw && g.ink < 17) || (!keys.draw && g.ink < 35);
   if (lowInk && !closeTo) hint = keys.draw ? 'Low ink • release to refill' : 'Refilling ink';
-  if ((hint && (g.time < 30 || lowInk || rec) || closeTo) && (!mobile || H > 540)) {
-    let y = h - (mobile ? 234 : 98);
+  if (touch) {
+    const tip = $('tip'), text = !$('notice').textContent && (closeTo || g.time < 30 || lowInk || rec) ? hint : '';
+    if (tip && tip.textContent !== text) tip.textContent = text;
+  } else if (hint && (g.time < 30 || lowInk || rec) || closeTo) {
+    let y = h - 98;
     c.font = '15px Ink';
     let l = c.measureText(hint).width + 28;
     wash(m - l / 2, y - 23, l, 34);
@@ -3175,50 +3279,101 @@ function drawHUD() {
   c.restore();
 }
 
+// Each control owns a single pointer. Releasing one thumb must leave the other active.
+let releaseTouch = () => {};
 function touchUI() {
-  let touch = $('touch');
-  touch.innerHTML = '';
-  if (stage != 'play' || hidden || !mobile && !opt.simple) return;
-  touch.innerHTML = '<div id="pad"><i></i></div>';
-  let pad = $('pad');
-  let move = e => {
-    if (!pad.hasPointerCapture(e.pointerId)) return;
-    let b = pad.getBoundingClientRect();
-    stickX = clamp((e.clientX - b.x - 57) / 42, -1, 1);
-    stickY = clamp((e.clientY - b.y - 57) / 42, -1, 1);
-    pad.firstChild.style.transform = 'translate(' + stickX * 36 + 'px,' + stickY * 36 + 'px)';
-  };
-  pad.onpointerdown = e => {
-    pad.setPointerCapture(e.pointerId);
-    move(e);
-  };
-  pad.onpointermove = move;
-  pad.onlostpointercapture = () => {
+  const touch = $('touch');
+  releaseTouch();
+  touch.replaceChildren();
+  if (stage != 'play' || hidden || !touchMode()) return;
+  touch.innerHTML = '<div id="tip"></div><div id="pad"><i></i></div><div id="actions"></div>';
+  const pad = $('pad'), actions = $('actions'), releases = new Map();
+  releaseTouch = () => releases.forEach(release => release());
+  function hold(el, down, up, move) {
+    let owner = null;
+    el.onpointerdown = e => {
+      if (owner !== null) return;
+      owner = e.pointerId;
+      el.setPointerCapture(owner);
+      el.classList.add('held');
+      releases.set(el, release);
+      down(e);
+    };
+    if (move) el.onpointermove = e => { if (e.pointerId === owner) move(e); };
+    function release(e) {
+      if (owner === null || (e && e.pointerId !== owner)) return;
+      owner = null;
+      releases.delete(el);
+      el.classList.remove('held');
+      up();
+    }
+    el.onlostpointercapture = el.onpointerup = el.onpointercancel = release;
+  }
+  function steer(e) {
+    const b = pad.getBoundingClientRect(), radius = b.width * .36;
+    const x = (e.clientX - b.left - b.width / 2) / radius;
+    const y = (e.clientY - b.top - b.height / 2) / radius;
+    stickX = clamp(x * opt.sensitivity, -1, 1);
+    stickY = clamp(y * opt.sensitivity, -1, 1);
+    const offset = radius * .9 / max(1, Math.hypot(x, y));
+    pad.firstChild.style.transform = 'translate(' + x * offset + 'px,' + y * offset + 'px)';
+  }
+  hold(pad, steer, () => {
     stickX = stickY = 0;
     pad.firstChild.style.transform = '';
-  };
-  function btn(str, b, r, key, fn) {
-    let o = document.createElement('button');
-    o.innerText = str;
-    o.style.bottom = b;
-    o.style.right = r;
-    touch.append(o);
-    o.onpointerdown = e => {
-      o.setPointerCapture(e.pointerId);
-      if (key) keys[key] = true;
-      if (fn) fn();
-    };
-    o.onlostpointercapture = () => {
-      if (key) keys[key] = false;
-    };
+  }, steer);
+
+  function button(parent, name, action) {
+    const b = document.createElement('button');
+    b.textContent = name;
+    parent.append(b);
+    if (typeof action == 'string') hold(b, () => keys[action] = true, () => keys[action] = false);
+    else {
+      // Browsers can suppress click during multi-touch. Handle taps on the
+      // pointer itself and reserve synthesized clicks for keyboard access.
+      b.onpointerdown = e => {
+        if (e.button !== 0) return;
+        b.setPointerCapture(e.pointerId);
+        b.classList.add('held');
+      };
+      b.onpointerup = e => {
+        if (!b.hasPointerCapture(e.pointerId)) return;
+        b.classList.remove('held');
+        if (document.elementFromPoint(e.clientX, e.clientY) === b) action();
+      };
+      b.onlostpointercapture = () => b.classList.remove('held');
+      b.onclick = e => { if (e.detail === 0) action(); };
+    }
+    return b;
   }
-  btn('Ink', '9%', '22px', 'draw');
-  btn('Boost', '6%', '87px', 'ShiftLeft');
-  btn('Burst', 'calc(9% + 64px)', '15px', null, () => cast(1));
-  btn('Fire', 'calc(9% + 55px)', '79px', 'Digit1');
-  btn('Skill', 'calc(9% + 115px)', '72px', null, () => cast(6));
-  btn('Heal', 'calc(9% + 124px)', '10px', 'KeyE');
-  btn('Ⅱ', 'calc(100% - 171px)', '12px', null, pause);
+  const pauseButton = button(touch, 'Ⅱ', pause);
+  pauseButton.id = 'pause';
+  pauseButton.setAttribute('aria-label', 'Pause');
+  button(touch, 'Lock', toggleTarget).id = 'lock';
+  const more = button(touch, 'More', () => bank(!extra));
+  more.id = 'more';
+  let extra = false;
+  function bank(second) {
+    extra = second;
+    more.textContent = extra ? 'Back' : 'More';
+    for (const b of actions.children) releases.get(b)?.();
+    actions.replaceChildren();
+    if (extra) {
+      ['Thread', 'Shield', 'Dash', 'Aurora'].forEach((name, i) => {
+        button(actions, name, () => cast(i + 2)).disabled = mode != 5 && save.open < i + 1;
+      });
+      button(actions, 'Brake', 'KeyS');
+      button(actions, 'Speed', 'KeyW');
+    } else {
+      button(actions, 'Skill', () => cast(6));
+      button(actions, 'Heal', 'KeyE');
+      button(actions, 'Fire', 'Digit1');
+      button(actions, 'Burst', () => cast(1));
+      button(actions, 'Boost', 'ShiftLeft');
+      button(actions, 'Ink', 'draw').id = 'ink';
+    }
+  }
+  bank(false);
 }
 
 // Opening sequence, inputs and frame scheduling.
@@ -3378,14 +3533,8 @@ window.onkeydown = e => {
   if (k == 'KeyH') { hidden = !hidden; touchUI(); }
   if (k == 'KeyC') cameraMode = (cameraMode + 1) % 4;
   if (k == 'KeyV') cameraMode = cameraMode === 3 ? 0 : 3;
-  if (k == 'KeyR') {
-    G.pitch = G.roll = G.turnRate = stickX = stickY = 0;
-    G.vel.copy(dir(G.yaw)).multiplyScalar(21);
-  }
-  if (k == 'KeyF') {
-    G.target = G.target ? null : mode === 5 ? boss : nearest(G.pos, 122) || boss;
-    notify(G.target ? (G.target === boss ? 'Hollow Tide' : names[G.target.type]) + '  •  Locked' : 'Free aim');
-  }
+  if (k == 'KeyR') levelFlight();
+  if (k == 'KeyF') toggleTarget();
   if (k == 'KeyQ') cast(6);
   if (/^Digit[1-6]$/.test(k)) cast(+k[5] - 1);
 };
@@ -3393,7 +3542,17 @@ window.onkeyup = e => {
   keys[e.code] = false;
   if (e.code == 'KeyI') keys.draw = !!keys.pointerInk;
 };
+function levelFlight() {
+  G.pitch = G.roll = G.turnRate = stickX = stickY = 0;
+  G.vel.copy(dir(G.yaw)).multiplyScalar(21);
+}
+function toggleTarget() {
+  G.target = G.target ? null : mode === 5 ? boss : nearest(G.pos, 122) || boss;
+  notify(G.target ? (G.target === boss ? 'Hollow Tide' : names[G.target.type]) + '  •  Locked' : 'Free aim');
+}
+view.onclick = () => { if (stage == 'replay') stopReplay(); };
 view.onpointerdown = e => {
+  if (e.pointerType == 'touch') return;
   if (stage == 'play') {
     if (e.button == 2) cast(1);
     else if (e.button === 0) {
@@ -3402,7 +3561,8 @@ view.onpointerdown = e => {
     }
   }
 };
-view.onlostpointercapture = () => {
+view.onlostpointercapture = e => {
+  if (e.pointerType == 'touch') return;
   keys.pointerInk = false;
   keys.draw = !!keys.KeyI;
 };

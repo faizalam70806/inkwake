@@ -237,7 +237,13 @@ function notify(t) {
   noteTimer = setTimeout(() => $('notice').textContent = '', 2700);
 }
 
+let touchBounds;
+const touchMode = () => mobile || opt.simple;
 function resize() {
+  if (W && (W > H) !== (innerWidth > innerHeight)) {
+    if (stage == 'play' && touchMode()) touchUI();
+  }
+  touchBounds = $('touch').getBoundingClientRect();
   W = innerWidth;
   H = innerHeight;
   cam.aspect = W / H;
@@ -249,6 +255,7 @@ function resize() {
   hud.height = H * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   resolution();
+  if (stage == 'paused' || stage == 'result') renderer.render(scene, cam);
   let c = $('paper');
   c.width = W;
   c.height = H;

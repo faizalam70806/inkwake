@@ -12,6 +12,8 @@ Open [the live game](https://faizalam70806.github.io/inkwake/) or download **ind
 
 Choose Begin Journey. Hold **W + Space** for a couple of seconds to climb above the roofs, then release Space. Keep holding W and add **D + I** for a full turn. Watch for the gold flash when the loop closes. Release I and D, fly to fresh ground, and try a circle in the other direction. Holding the left mouse button also paints. Keep the pointer near the centre for keyboard steering.
 
+**On a phone**, drag the left pad up to climb above the buildings, then sideways to bank. Hold **Ink** with your other thumb until you cross your trail. Release both controls and fly to fresh ground before the next loop.
+
 The Paper Valley requires 2% restored territory. Large loops are more efficient. When the ink bar turns orange, close the loop or release the ink control and let it refill before starting a new one. Your trail can cross at different heights. The map shows ownership from above. The Tide and leeches can eat painted cells, but a previously scored cell can never earn new area points on the same run.
 
 ## Controls
@@ -35,7 +37,17 @@ The Paper Valley requires 2% restored territory. Large loops are more efficient.
 | P / Escape | Pause, resume or go back |
 | H / M | Hide instruments / toggle sound |
 
-On touchscreens, drag the left pad to bank and climb. Hold Ink, Boost, Heal or Fire on the right. Burst, Skill and Pause respond to a tap. The desktop keyboard provides the full ability set. Simplified steering enables the touch pad and disables mouse guidance. Browser and operating system shortcuts can intercept some Ctrl combinations.
+### Touch controls
+
+| Control | Action |
+|---|---|
+| Left pad | Drag sideways to turn and vertically to climb or dive. Adjust steering sensitivity in Settings. |
+| Ink / Boost / Heal / Fire | Hold to draw, boost, repair over colour or fire lances. |
+| Lock / Burst / Skill | Tap to toggle a target, repel attackers or use your creature’s power. |
+| More | Hold Speed or Brake, or tap Thread, Shield, Dash or Aurora once unlocked. Tap Back to return to the main controls. |
+| Pause | Change camera, level flight, open Settings or start a replay. Tap the replay to exit. |
+
+Simplified steering enables the touch pad and disables mouse guidance. Browser and operating system shortcuts can intercept some Ctrl combinations.
 
 ## Routes and rewards
 

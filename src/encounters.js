@@ -91,7 +91,7 @@ function hurt(n, k = floor(Math.random() * 5)) {
   G.shock = .5;
   G.hp -= n * (1 + G.damage[3] * .3) / (1 + save.up[5] * .15);
   G.damage[k] = min(1, G.damage[k] + .34);
-  notify(['Left wing', 'Right wing', 'Tail', 'Armour', 'Colour core'][k] + ' damaged  •  absorb with E');
+  notify(['Left wing', 'Right wing', 'Tail', 'Armour', 'Colour core'][k] + (touchMode() ? ' damaged  •  hold Heal over colour' : ' damaged  •  absorb with E'));
   fx('hit');
   clearTrail(true);
   spray(G.pos, 0x272131, 40);
