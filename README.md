@@ -1,7 +1,7 @@
 # INKWAKE — The Last Colour
 An original Ryvex single-player flight game for WebGL 2 browsers.
 
-**[Play INKWAKE in your browser](https://faizalam70806.github.io/inkwake/)** · [Download the standalone game](https://github.com/faizalam70806/inkwake/raw/refs/heads/main/index.html) · [Watch the gameplay demo](media/INKWAKE.mp4) · [Testing report](TESTING.md)
+**[Play INKWAKE in your browser](https://faizalam70806.github.io/inkwake/)** · [Download the standalone game](https://github.com/faizalam70806/inkwake/raw/refs/heads/main/index.html) · [Gameplay demo](media/INKWAKE.mp4) · [Mobile touch demo](https://faizalam70806.github.io/inkwake/media/INKWAKE-mobile.mp4) · [Testing report](TESTING.md)
 
 ![Ren and Haku above the Paper Valley](media/Title.png)
 
@@ -38,6 +38,10 @@ The Paper Valley requires 2% restored territory. Large loops are more efficient.
 | H / M | Hide instruments / toggle sound |
 
 ### Touch controls
+
+[Watch the 24-second vertical demo](https://faizalam70806.github.io/inkwake/media/INKWAKE-mobile.mp4) · [MP4 in this repository](media/INKWAKE-mobile.mp4)
+
+The cyan ring shows where to steer. Gold rings show taps and holds. Watch both rings together to see how to close a loop, then try Speed and Boost in the Lantern Sea and Lock and Fire against the Hollow Tide. The demo uses scripted touches in a mobile browser emulator.
 
 | Control | Action |
 |---|---|

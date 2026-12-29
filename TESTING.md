@@ -73,3 +73,9 @@ Run **node build.mjs**. For optional regression tests, supply a Playwright insta
 ## Gameplay video
 
 The 21-second MP4 in media combines 420 output frames at 20 fps with the game’s own Web Audio soundtrack. It shows the title, a complete loop in the Paper Valley, low flight in the Lantern Sea, the Inverted City and the Hollow Tide. It uses scripted controls, staged camera and encounter positions, edited title cards and region labels. The Lantern Sea shot is slowed slightly. Both the H.264 video and AAC audio tracks decoded successfully. The frames were rendered offline. The video does not measure real-time hardware performance. Some gallery images also use controlled flight positions and unlocked regions.
+
+## Mobile touch video
+
+[INKWAKE-mobile.mp4](media/INKWAKE-mobile.mp4) is a 24-second portrait walkthrough. Chromium emulated a 450 × 800 touch viewport. The capture used the game’s WebGL renderer, touch interface and Web Audio mixer. Scripted browser touch events drove the pad and buttons. Cyan and gold markers follow those inputs, and the tutorial captions replace the usual hints. The Lantern Sea and boss scenes use staged starting positions. The video was rendered frame by frame at 900 × 1600 and 30 fps, so its playback speed does not measure phone performance.
+
+The exported H.264 video decoded to 720 frames. The 48 kHz AAC track decoded without clipped samples.
